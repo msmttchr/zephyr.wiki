@@ -17,7 +17,8 @@ This add a lot of redundancy and inefficiency both in memory usage and performan
 4. `bt_hci_cmd_send_sync` returning error and possible reply // question: when out params are present, is it possible to ignore them passing rsp=NULL ? Is it a useful use case ?
 
 How variable length params are treated ? E.g. `bt_hci_cp_host_num_completed_packets`, are always last param with zero size array `[0]` ?
-```hci_read_local_version_information(cp, rp)
+```
+hci_read_local_version_information(cp, rp)
 {
   buf bt_hci_cmd_create();
   // copy param from cp to buf
@@ -27,3 +28,4 @@ How variable length params are treated ? E.g. `bt_hci_cp_host_num_completed_pack
   return status;
 
 }
+```
