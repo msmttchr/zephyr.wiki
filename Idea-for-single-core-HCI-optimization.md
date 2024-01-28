@@ -18,7 +18,7 @@ This add a lot of redundancy and inefficiency both in memory usage and performan
 
 How variable length params are treated ? E.g. `bt_hci_cp_host_num_completed_packets`, are always last param with zero size array `[0]` ?
 ```
-hci_read_local_version_information(cp, rp)
+int hci_read_local_version_information(cp, rp)
 {
   buf = bt_hci_cmd_create();
   // copy param from cp to buf
