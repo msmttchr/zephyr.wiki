@@ -20,7 +20,7 @@ How variable length params are treated ? E.g. `bt_hci_cp_host_num_completed_pack
 ```
 hci_read_local_version_information(cp, rp)
 {
-  buf bt_hci_cmd_create();
+  buf = bt_hci_cmd_create();
   // copy param from cp to buf
   bt_fill_cmd_params(buf, cp);
   err = bt_hci_cmd_send_sync(BT_HCI_OP_LE_READ_PHY, buf, &rsp);
