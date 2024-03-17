@@ -75,7 +75,8 @@ int hci_op_le_read_phy(struct bt_hci_cp_le_set_phy *cp, struct bt_hci_rp_le_set_
 ```
 ## Open points/todo
 
-- How variable length params are treated ? E.g. `bt_hci_cp_host_num_completed_packets`, are always last param with zero size array `[0]` ?
+- cp and rp parameters have dynamic allocation via net_buf, with the new proposal the caller should define them in its own stack.
+- Related to previous point, how variable length params are treated ? E.g. `bt_hci_cp_host_num_completed_packets`, are always last param with zero size array `[0]` ?
 - when reply is present, is it possible to ignore it passing rsp=NULL ? Is it a useful use case ?
 - list asynchronous cases by checking calls to `bt_hci_cmd_send` and define a strategy for them.
 - do we need to do something regarding events ?
