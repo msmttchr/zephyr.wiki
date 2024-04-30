@@ -1,0 +1,5 @@
+- Dedicated ST app (https://github.com/zephyrproject-rtos/zephyr/pull/70313): in progress
+- SPI mode with custom driver: done
+- UART mode: H4 driver, but this does not understand ST custom 0x82 events. how to solve it ?
+  - Add ST extenstion to H4 driver ?
+  - Change firmware to do by doing a by-pass UART-to-UART
